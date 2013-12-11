@@ -1,4 +1,4 @@
-* [Guide](#guide)
+* Guide
     * [Getting started](#module-resolver)
     * [Module resolver](#module-resolver)
     * [Dependency Injection](#dependency-injection)
