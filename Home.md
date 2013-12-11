@@ -1,5 +1,5 @@
 * Guide
-    * [Getting started](guide#module-resolver)
+    * [Getting started](Guide#module-resolver)
     * [Module resolver](guide#module-resolver)
     * [Dependency Injection](guide#dependency-injection)
     * [Module lifecycle](guide#module-lifecycle)
