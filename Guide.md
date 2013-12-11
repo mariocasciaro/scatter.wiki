@@ -1,9 +1,9 @@
 * [Getting started](Guide#module-resolver)
-* [Module resolver](#module-resolver)
-* [Dependency Injection](#dependency-injection)
-* [Module lifecycle](#module-lifecycle)
-* [Services](#services)
-* [Extend and Override Modules](#extend)
+* [Module resolver](Guide#module-resolver)
+* [Dependency Injection](Guide#dependency-injection)
+* [Module lifecycle](Guide#module-lifecycle)
+* [Services](Guide#services)
+* [Extend and Override Modules](Guide#extend)
 
 ## Getting started
 
