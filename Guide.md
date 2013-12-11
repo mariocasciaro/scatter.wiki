@@ -1,4 +1,4 @@
-* [Getting started](#module-resolver)
+* [Getting started](Guide#module-resolver)
 * [Module resolver](#module-resolver)
 * [Dependency Injection](#dependency-injection)
 * [Module lifecycle](#module-lifecycle)
