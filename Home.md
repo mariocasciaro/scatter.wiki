@@ -5,4 +5,4 @@
     * [Module lifecycle](guide#module-lifecycle)
     * [Services](guide#services)
     * [Extend and Override Modules](guide#extend)
-* [API Docs](api)
+* [API Docs](API-Documentation)
