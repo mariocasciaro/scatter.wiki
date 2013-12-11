@@ -1,6 +1,6 @@
 # API
 
-1. [Scatter](#scatter-1)
+1. [Scatter](#scatter)
     * [constructor](#scatter-constructor)
     * [scatter.registerParticles](#scatter-registerparticles)
     * [scatter.registerParticle](#scatter-registerparticle)
