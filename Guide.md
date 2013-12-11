@@ -3,7 +3,7 @@
 * [Dependency Injection](Guide#dependency-injection)
 * [Module lifecycle](Guide#module-lifecycle)
 * [Services](Guide#services)
-* [Extend and Override Modules](Guide#extend)
+* [Extend and Override Modules](Guide#extend-and-override-modules)
 
 ## Getting started
 
@@ -299,7 +299,6 @@ module.exports.__module = {
 }
 ```
 
-<a name="extend" />
 ## Extend and Override Modules
 
 The real power of Scatter resides in the fact that every module can be overridden or extended by another particle. This way it is possible to change the behaviour of any module in any particle!
