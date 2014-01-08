@@ -207,9 +207,9 @@ module.exports.__module = {
 
 One of the most powerful features of Scatter is the services framework. You can use it to implement extension points, hooks or emit events.
 
-To define a service, create a function in your module then declare it in your `__module` descriptor, using the `provides` property.
+To define a service, create a function in your module then declare it in your `__module` descriptor, using the `provides` property. The service name is in the form `<namespace>/<method>`, where `<namespace>` must be the module namespace (or a parent namespace) and `method` is the service identifier.
 
-To use a service inject a dependency in the format `svc!<namespace>/<service name>`, then simply invoke the resulting dependency as if it was a normal function. By default the services will be invoked in series (`sequence`), but Scatter also allows you to invoke the service using other modes: `any()` and `pipeline()`. To explicitly specify the mode, pass it as an option to the dependency: `svc|any!<namespace>/<service name>`
+To use a service inject a dependency in the format `svc!<namespace>/<method>`, then simply invoke the resulting dependency as if it was a normal function. By default the services will be invoked in series (`sequence`), but Scatter also allows you to invoke the service using other modes: `any()` and `pipeline()`. To explicitly specify the mode, pass it as an option to the dependency: `svc|any!<namespace>/<service name>`
 
 Here is an example of how you can use it to register some routes in an `express` application.
 
@@ -224,7 +224,7 @@ var self = module.exports = {
     }
 };
 self.__module = {
-    provides: 'register'
+    provides: ['routes/register']
 }
 ```
 
@@ -240,7 +240,7 @@ var self = module.exports = {
     }
 };
 self.__module = {
-    provides: 'register'
+    provides: ['routes/register']
 }
 ```
 
