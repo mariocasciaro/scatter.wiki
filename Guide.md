@@ -209,7 +209,7 @@ One of the most powerful features of Scatter is the services framework. You can 
 
 To define a service, create a function in your module then declare it in your `__module` descriptor, using the `provides` property.
 
-To use a service inject a dependency in the format `svc!<namespace>/<service name>`, then invoke the service using a specific mode:  `sequence()`, `any()`, `pipeline()`. Alternatively you can specify the mode directly into the dependency: `svc|sequence!<namespace>/<service name>`
+To use a service inject a dependency in the format `svc!<namespace>/<service name>`, then simply invoke the resulting dependency as if it was a normal function. By default the services will be invoked in series (`sequence`), but Scatter also allows you to invoke the service using other modes: `any()` and `pipeline()`. To explicitly specify the mode, pass it as an option to the dependency: `svc|any!<namespace>/<service name>`
 
 Here is an example of how you can use it to register some routes in an `express` application.
 
@@ -262,7 +262,7 @@ module.exports = function(registerRoutes) {
     return self;
 };
 module.exports.__module = {
-    args: ['svc|sequence!routes/register'],
+    args: ['svc!routes/register'],
     provides: ['initializeApp']
 }
 ```
