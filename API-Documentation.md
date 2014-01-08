@@ -269,8 +269,9 @@ module.exports.__module = {
 
 <a name="desc-provides"></a>
 ### __module.provides
-`Object`. Specifies the [Services](#services) exposed by the module. Each service name specified will map directly to a method with the same name exposed by the module instance.
+`Object`. Specifies the [Services](#services) exposed by the module. A service name is in the form `<namespace>/<method>`, where `<namespace>` is the scope in which Scatter looks for the service (it can be nested as you like) and `<method>` is a service identifier. If no `handler` is specified the `provides` descriptor, `<method>` will be used to resolve the method to invoke on the module when the service is invoked.
 
+#### Before/After
 In the `provides` descriptor it is also possible to force the order of execution of the service, specifying if it should execute after or before the same service is invoked on the list of modules specified respectively in the `after` and `before` parameters. Globs are allowed when specifying modules in `after` and `before`.
 
 __Formats__
@@ -278,28 +279,24 @@ __Formats__
 * Long format:
 ```javascript
     provides: {
-        <service_name>: {
-            after: [<list of modules>] OR '<single module>'
-            before: [<list of modules>] OR '<single module>'
+        "aNamespace/foo": {
+            after: ["aNamespace/mod1"],
+            before: ["./*"],
+            handler: "objectFoo" //Optional
         }
     }
 ```
 
-* Short format (if only `after` need to be specified):
+* Short format (if only `after` needs to be specified):
 ```javascript
     provides: {
-        <service_name>: [<list of modules>] OR '<single module>'
+        "aNamespace/foo": ["mod1", "mod2"]
     }
 ```
 
-* Very short format (if no `before`/`after` need to be specified):
+* Very short format (if no `before`/`after` needs to be specified):
 ```javascript
-provides: [<list of service names>]
-```
-
-* Lonely format (if only one service need to be specified):
-```javascript
-provides: '<service name>'
+provides: ["mod1", "mod2"]
 ```
 
 __Examples__
@@ -311,7 +308,7 @@ module.exports = {
 };
 module.exports.__module = {
     provides: {
-        helloService: {
+        "aNamespace/helloService": {
             after: ['namespace/to/module/*'],
             before: ['foo/bar/AModule']
         }
@@ -352,7 +349,7 @@ module.exports.__module = {
 <a name="loader-svc"></a>
 ### svc!
 
-The `svc!` loader allows to load [Services](#services). It will load a function representin the Service that when invoked will return a promise for the service executution.
+The `svc!` loader allows to load [Services](#services). It will load a function representing the Service that when invoked will return a promise for the service execution.
 
 __Syntax__
 
@@ -360,11 +357,11 @@ __Syntax__
 
 Where:
 
-* `<mode>`: Optional, if not specified a Service object will be returned with methods named after each `mode` available (and described below). Modes can be:
-    * `sequence`: the methods in the service will be invoked sequencially
+* `<mode>`: Optional, if not specified the default mode is `sequence`. Modes can be:
+    * `sequence`: the methods in the service will be invoked sequentially
     * `pipeline`: the methods in the service will be invoked in pipeline where the return value of a method will be given as input to the next one.
     * `any`: the Service invocation will return immediately as soon as the first method invocation in the chain will return a non undefined value.
-    * `invoke`: Alias of `sequence`, to be used when the executin mode is not relevant.
+    * `invoke`: Alias of `sequence`, to be used when the executing mode is not relevant.
 * `<service name>` is the name of the service in the form `<namespace>/<service name>`. The Service will invoke `<service name>` over all the modules providing `<service name>` under the namespace `<namespace>` recursively.
 
 __Example__
