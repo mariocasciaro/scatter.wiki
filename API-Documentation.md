@@ -8,6 +8,7 @@
     * [scatter.load](#scatter-load)
     * [scatter.registerModule](#scatter-registermodule)
     * [scatter.registerModuleInstance](#scatter-registermoduleinstance)
+    * [scatter.initializeAll](#scatter-initializeall)
 2. [__module descriptor](#module-descriptor)
     * [type](#desc-type)
     * [initialize](#desc-initialize)
@@ -166,6 +167,21 @@ hello: function() {
 
 scatter.registerModuleInstance('bar/mod', instance, {});
 ```
+
+
+<a name="scatter-initializeAll"></a>
+### scatter.initializeAll()
+
+Load and initialize all the modules in the registered particles. By default Scatter loads your dependencies on-demand, but by using this method you will force the loading of every module.
+
+__Arguments__
+
+None
+
+__Returns__
+
+A promise which resolves at the end of initialization.
+
 
 <a name="module-descriptor"></a>
 ## The __module descriptor
