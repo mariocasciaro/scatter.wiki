@@ -43,6 +43,7 @@ __Arguments__
         * `end()`
     * `instantiateTimeout` - The number of milliseconds to wait for a module to be instantiated. Defaults to 5000ms.
     * `initializeTimeout` - The number of milliseconds to wait for a module to be initialized. Defaults to 5000ms.
+    * `plugins` - An array of plugins to be used by Scatter. Defaults to `[]`.
 
 __Example__
 
