@@ -37,14 +37,14 @@ Create a new Scatter DI container.
 __Arguments__
 
 * `options` - An object containing a set of config options
-    * `log` - A function in the format `function(level, message)` that will be used by Scatter to log messages. `level` is one of the log levels (trace, debug, info ,warn, error).
-    * `startProfiling` - A function in the format `function([sessionName, logLevel])` and returns that an object used for profiling some of the Scatter internals. This object should contai 3 methods:
+    * `log` - [optional] A function in the format `function(level, message)` that will be used by Scatter to log messages. `level` is one of the log levels (trace, debug, info ,warn, error).
+    * `startProfiling` - [optional] A function with the format `function([sessionName, logLevel])` which returns an object used for profiling some of the Scatter internals. This object should contain 3 methods:
         * `start()`
         * `pause()`
         * `end()`
-    * `instantiateTimeout` - The number of milliseconds to wait for a module to be instantiated. Defaults to 5000ms.
-    * `initializeTimeout` - The number of milliseconds to wait for a module to be initialized. Defaults to 5000ms.
-    * `plugins` - An array of plugins to be used by Scatter. Defaults to `[]`.
+    * `instantiateTimeout` - [optional] The number of milliseconds to wait for a module to be instantiated. Defaults to 5000ms.
+    * `initializeTimeout` - [optional] The number of milliseconds to wait for a module to be initialized. Defaults to 5000ms.
+    * `plugins` - [optional] An array of plugins to be used by Scatter. Defaults to `[]`.
 
 __Example__
 
@@ -440,7 +440,7 @@ module.exports.__modules = {
 <a name="loader-delay"></a>
 ### delayInit!
 
-This loader will cause the DI container to load a **not initialized** module (only instantiated). This might be useful in case there are loops into module dependencies and delaying the initialization of the module can solve the loop. Please look at [module lifecycle](#module-lifecycle) for some use cases.
+This loader will cause the DI container to load a **not initialized** module (only instantiated). This might be useful in case there are loops into module dependencies and delaying the initialization of the module can solve the loop. Please look at [module lifecycle](../Guide#module-lifecycle) for some use cases.
 
 <a name="particle-descriptor"></a>
 ## particle.json
