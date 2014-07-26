@@ -301,7 +301,7 @@ module.exports.__module = {
 
 ## Extend and Override Modules
 
-The real power of Scatter resides in the fact that every module can be overridden or extended by another particle. This way it is possible to change the behaviour of any module in any particle!
+The real power of Scatter resides in the fact that every module can be overridden or extended by another particle. This way it is possible to change the behavior of any module in any particle!
 
 To declare that a particle is going to override the modules of another one it is necessary to add the property `overrides` into the `particle.json` descriptor, for example:
 
@@ -313,7 +313,7 @@ To declare that a particle is going to override the modules of another one it is
 }
 ```
 
-Now as example look how it's possible to extend an hypothetical `User` module with some extra features.
+Now as let's see how it's possible to extend an hypothetical `User` module:
 
 `/components/BasicUser/User.js`
 ```javascript
@@ -324,6 +324,8 @@ var self = module.exports = {
     }
 }
 ```
+
+Then to extend it we ca just do the following:
 
 `/components/EnhancedUser/User.js`
 ```javascript
@@ -336,12 +338,12 @@ module.exports.__module = {
 }
 ```
 
-With the module above with are modifying the module `User` by changing its username to `Luigi`. This is just a basic change but thanks to the power of javascript we can transform the parent module in many different ways!
+The module modifies the module `User` by changing its username to `Luigi`. This is just a basic change but thanks to the flexibility of JavaScript we can transform the parent module in many different ways, or even return a totally different object.
 
 
-Notice the dependency `User` that is injected into the factory, since we specified that the particle `EnhancedUser` overrides the particle `BasicUser`, Scatter knows how to resolve the `User` module from the dependency tree.
+Notice the dependency `User` that is injected into the factory. Since we specified that the particle `EnhancedUser` overrides the particle `BasicUser`, Scatter knows how to resolve the `User` module from the dependency tree.
 
-Now we can initialize Scatter and load the `User` module:
+We can now initialize Scatter and load the `User` module:
 
 `/app.js`:
 ```javascript
