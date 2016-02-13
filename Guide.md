@@ -9,7 +9,7 @@
 
 Define a module:
 
-`/core/say.json`
+`/core/say.js`
 ```javascript
 module.exports = {
     sayHello: function() {
